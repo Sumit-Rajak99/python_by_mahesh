@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResearchAI - AI Research Agent</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    color: #172033;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 250px;
+    background: #111827;
+    color: white;
+    padding: 25px 18px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 40px;
+}
+
+.logo span {
+    color: #818cf8;
+}
+
+.nav-title {
+    color: #94a3b8;
+    font-size: 12px;
+    margin: 25px 10px 12px;
+    text-transform: uppercase;
+}
+
+.nav-item {
+    padding: 13px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    color: #cbd5e1;
+    cursor: pointer;
+}
+
+.nav-item.active,
+.nav-item:hover {
+    background: #283449;
+    color: white;
+}
+
+/* Main Content */
+
+.main {
+    flex: 1;
+    padding: 30px 40px;
+    min-width: 0;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.header h2 {
+    font-size: 24px;
+}
+
+.profile {
+    background: #e0e7ff;
+    color: #4338ca;
+    padding: 11px 16px;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+.welcome {
+    margin-bottom: 30px;
+}
+
+.welcome h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* Research Input */
+
+.research-box {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+    margin-bottom: 30px;
+}
+
+.research-box h3 {
+    margin-bottom: 18px;
+}
+
+textarea {
+    width: 100%;
+    height: 120px;
+    padding: 16px;
+    border: 1px solid #dbe2ed;
+    border-radius: 10px;
+    outline: none;
+    resize: vertical;
+    font-size: 15px;
+}
+
+textarea:focus {
+    border-color: #6366f1;
+}
+
+.options {
+    display: flex;
+    gap: 15px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+select {
+    padding: 12px;
+    border: 1px solid #dbe2ed;
+    border-radius: 8px;
+    background: white;
+}
+
+button {
+    background: #4f46e5;
+    color: white;
+    padding: 13px 24px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #4338ca;
+}
+
+/* Results */
+
+.section-heading {
+    margin-bottom: 18px;
+}
+
+.results {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 23px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.card h3 {
+    margin-bottom: 18px;
+}
+
+.status {
+    color: #16a34a;
+    font-size: 13px;
+    background: #dcfce7;
+    padding: 6px 10px;
+    border-radius: 20px;
+}
+
+.result-text {
+    color: #64748b;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.source {
+    padding: 13px 0;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 14px;
+}
+
+.source:last-child {
+    border-bottom: none;
+}
+
+.history-item {
+    padding: 13px 0;
+    color: #64748b;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 14px;
+}
+
+/* Responsive */
+
+@media(max-width: 900px) {
+    .sidebar {
+        width: 190px;
+    }
+
+    .results {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .container {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .main {
+        padding: 22px 15px;
+    }
+
+    .header h2 {
+        font-size: 19px;
+    }
+
+    .welcome h1 {
+        font-size: 24px;
+    }
+
+    .options {
+        flex-direction: column;
+    }
+
+    select, button {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">Research<span>AI.</span></div>
+
+        <div class="nav-title">Workspace</div>
+
+        <div class="nav-item active">✦ New Research</div>
+        <div class="nav-item">◫ Research History</div>
+        <div class="nav-item">◈ Saved Reports</div>
+
+        <div class="nav-title">Settings</div>
+
+        <div class="nav-item">⚙ Settings</div>
+        <div class="nav-item">? Help & Support</div>
+
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+
+        <header class="header">
+            <h2>AI Research Workspace</h2>
+            <div class="profile">SR</div>
+        </header>
+
+        <section class="welcome">
+            <h1>Welcome to ResearchAI ✨</h1>
+            <p>
+                Your intelligent research assistant.
+                Explore topics, gather information and generate
+                detailed research reports with AI.
+            </p>
+        </section>
+
+        <!-- Research Form -->
+        <section class="research-box">
+
+            <h3>What would you like to research?</h3>
+
+            <textarea
+                placeholder="Example: Research the future of Artificial Intelligence in 2030..."
+            ></textarea>
+
+            <div class="options">
+
+                <select>
+                    <option>Quick Research</option>
+                    <option>Detailed Research</option>
+                    <option>Deep Research</option>
+                </select>
+
+                <select>
+                    <option>English</option>
+                    <option>Hindi</option>
+                </select>
+
+                <button>✦ Start Research</button>
+
+            </div>
+
+        </section>
+
+        <!-- Results -->
+        <h2 class="section-heading">Research Dashboard</h2>
+
+        <section class="results">
+
+            <div class="card">
+
+                <h3>Research Results</h3>
+
+                <p style="margin-bottom:15px;">
+                    <span class="status">● Example Report</span>
+                </p>
+
+                <div class="result-text">
+
+                    <h3>Artificial Intelligence</h3>
+
+                    <p>
+                        Artificial Intelligence is a technology
+                        that enables machines to perform tasks
+                        that normally require human intelligence.
+                    </p>
+
+                    <br>
+
+                    <h3>Key Findings</h3>
+
+                    <p>
+                        1. AI is transforming multiple industries.
+                        <br>
+                        2. Generative AI is improving productivity.
+                        <br>
+                        3. AI Agents are enabling task automation.
+                        <br>
+                        4. Responsible AI and security remain important.
+                    </p>
+
+                    <br>
+
+                    <h3>Conclusion</h3>
+
+                    <p>
+                        AI has significant potential to transform
+                        businesses, education and technology.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div>
+
+                <div class="card" style="margin-bottom:20px;">
+
+                    <h3>Research Sources</h3>
+
+                    <div class="source">
+                        📄 AI Research Overview
+                    </div>
+
+                    <div class="source">
+                        📄 Technology Trends
+                    </div>
+
+                    <div class="source">
+                        📄 Future of AI
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Recent Research</h3>
+
+                    <div class="history-item">
+                        Artificial Intelligence
+                    </div>
+
+                    <div class="history-item">
+                        Machine Learning
+                    </div>
+
+                    <div class="history-item">
+                        Generative AI
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
